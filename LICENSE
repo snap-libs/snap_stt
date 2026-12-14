@@ -1,0 +1,40 @@
+SNAP-STT Proprietary Commercial & Evaluation License
+Copyright (c) 2026 SnapAI Inc. All Rights Reserved.
+
+1. Commercial Software & Proprietary Assets
+   The SNAP-STT core engine, native libraries, encrypted model packages
+   (.spak), weights, lexicons, and official Native SDK are proprietary
+   commercial software owned exclusively by SnapAI Inc. ("Licensor").
+   Any commercial use, production deployment, hosted service (SaaS),
+   embedding in commercial products, or redistribution requires a separate
+   signed Commercial License Agreement with the Licensor.
+
+2. Trial / Evaluation SDK
+   Evaluation builds (trial_sdk) for internal Proof-of-Concept (PoC)
+   testing and non-commercial evaluation will be announced separately.
+   Unless otherwise agreed in writing with the Licensor, Evaluation SDKs
+   are intended solely for internal evaluation and do not include rights to:
+   (a) deploy or operate the SDK in production or commercial services;
+   (b) redistribute, sublicense, or transfer the SDK or model packages to
+       third parties; or
+   (c) modify, extract, or attempt to derive source code or underlying
+       model weights from the provided binaries or .spak packages, except
+       to the extent expressly permitted by applicable law.
+
+3. Documentation & Benchmarks
+   Technical white papers, benchmark tables, and diagrams published in this
+   repository may be viewed and cited for informational or academic
+   reference with proper attribution to SNAP-STT. Unauthorized commercial
+   republication or misrepresentation is prohibited.
+
+4. Third-Party Components
+   Third-party open-source components referenced or bundled with runtime
+   distributions (such as ONNX Runtime and Silero VAD) remain governed by
+   their respective open-source licenses (e.g., MIT License).
+
+5. No Warranty
+   Evaluation software and documentation are provided "AS IS", without
+   warranty of any kind, express or implied.
+
+For commercial licensing or evaluation SDK inquiries:
+  Email: contact@snap.ai.kr

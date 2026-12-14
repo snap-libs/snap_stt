@@ -1,0 +1,71 @@
+# SNAP-STT (v2.2.0) — Korean-Dedicated On-Device & CPU Native STT (한국어 전용 경량 음성인식 엔진)
+
+> **Korean-dedicated, lightweight real-time speech recognition (STT) native C/C++ engine (한국어 전용 경량 실시간 온디바이스·CPU 음성인식 Native 엔진)** by SnapAI Inc. that delivers large-model-class Korean transcription accuracy 100% offline on general-purpose CPUs and mobile/on-device ARM64 hardware without discrete GPUs or cloud APIs.
+
+### Core Identity: Korean-Dedicated Lightweight STT (한국어 전용 경량 STT 설계)
+
+- **100% Korean-Dedicated Model Capacity (`한국어 전용 STT`)**: Unlike general-purpose multilingual ASR models that allocate massive parameter budgets and vocabulary capacity across dozens of unused languages, SNAP-STT is engineered exclusively for Korean speech recognition. Shedding multilingual overhead concentrates all capacity (`Base ~61M` · `Pro ~137M`) on Korean acoustics, phonological assimilation rules, agglutinative morphology, and Korean formatting—enabling large-model-class Korean accuracy on pure CPUs and small on-device targets.
+- **Natural Korean-English Code-Switching (`한영 혼용 발화 자연 인식`)**: Focusing on Korean speech environments, SNAP-STT natively recognizes English words, technical terms, acronyms, and loanwords frequently mixed into everyday Korean conversation and workplace meetings, outputting them in either Hangul loanword orthography or English script via configurable ITN rules.
+- **Scratch-Trained Multi-Domain Korean Acoustic Coverage**: Trained from scratch on ~16,000 hours (11M+ utterances) of purified multi-domain Korean speech—spanning spontaneous dialogue, far-field multi-party meetings, lectures, Korean-English code-switching, broadcast media, ambient field noise (60–90 dB SPL), and narrowband 8 kHz telephony. All models, lexicons, and formatting rules ship inside a single encrypted `.spak` archive loaded by a unified C++20 native runtime.
+
+### Product Lineup (2-Tier Pure-CPU Models)
+
+| Tier | Scale | Standard Package (`.spak`) | Mobile Lite Package | Primary Target Environments |
+| :--- | :---: | :---: | :---: | :--- |
+| **SNAP-STT Base** (`v2.2.0`) | ~61M | 205.1 MiB | 142.5 MiB | Smartphones, budget/legacy mobile devices, embedded boards, high-density multi-channel CPU servers |
+| **SNAP-STT Pro** (`v2.2.0`) | ~137M | 297.6 MiB | 225.6 MiB | Far-field multi-party meetings, high-noise field sites, 8 kHz call centers, broadcast & official transcription |
+
+- **Mobile Lite vs. Full-Feature Packs**: Mobile Lite packs trim 60–70 MiB for core transcription, Korean ITN, and domain lexicons; Full-Feature packs additionally include built-in shared-encoder speaker diarization and speaker enrollment.
+- **Drop-In Switching**: Switch between `Base` and `Pro` (or `Lite` and `Full`) by swapping the `.spak` file with zero code changes.
+
+### Core Architecture: Reverse Stepwise Decomposition via SNAP G2P
+
+Instead of packing dozens of unused languages into a monolithic end-to-end model, SNAP-STT pairs a non-autoregressive **Conformer acoustic encoder** with SnapAI's companion Korean TTS frontend (**SNAP G2P**) to decompose recognition into lower-complexity reverse stages:
+
+- **Forward (TTS / SNAP G2P)**: `"16"` -> `"십육"` (TN) -> `"심뉵"` (actual spoken pronunciation) -> `ㅅㅣㅁㄴㅠㄱ` (phonemes)
+- **Reverse (ASR / SNAP-STT)**: 16 kHz Audio -> `ㅅㅣㅁㄴㅠㄱ` (phoneme normalization) -> `"심뉵"` (spoken pronunciation anchor) -> `"십육"` (Hangul orthography recovery) -> lightweight SLM context verification -> `"16"` (deterministic C++ ITN)
+
+Keeping inference anchored within a bounded phonetic distance of the spoken pronunciation sequence suppresses off-phonetic hallucinations while enabling instant output reformatting without acoustic re-inference.
+
+### Verified Benchmark Summary (v2.2.0, Pure CPU INT8, Lexicons OFF Default)
+
+- **Official `KsponSpeech` Spontaneous Korean Dialogue Benchmark**:
+  - **`KsponSpeech eval_clean` (full 3,000 official utterances / 2.64 h)**: **SNAP-STT Pro `5.89%`** · **SNAP-STT Base `6.34%`** Norm CER
+  - **`KsponSpeech eval_other` (1,000 official utterances / 1.28 h)**: **SNAP-STT Pro `6.48%`** · **SNAP-STT Base `7.12%`** Norm CER
+- **7 Korean Validation Corpora Combined (9,900 unseen utterances / 14.87 h)**:
+  - **SNAP-STT Pro**: **3.93% Norm CER** (`3.90%` Macro Norm CER, `4.52%` Orth CER, `2.51%` Substitution rate; `25.9x RT` 1T / `79.0x RT` 8T on Intel i7-13700KF)
+  - **SNAP-STT Base**: **4.47% Norm CER** (`4.45%` Macro Norm CER, `5.07%` Orth CER; `50.6x RT` 1T / `133.6x RT` 8T on Intel i7-13700KF)
+  - **Domain Breakdown Highlights**: Far-Field Multi-Party Meetings `Pro 4.50% / Base 5.24%`; 15-Domain Korean-English Code-Switching `Pro 1.81% / Base 2.20%` (entity recall `87.93% / 85.74%`); Everyday Dialogue Holdout `Pro 5.65% / Base 6.35%`; Close-Talk Studio & 7-Style Scripted Speech `Pro 1.33%–1.66% / Base 1.76%–2.17%` *(detailed multi-model comparison tables are provided in the Technical White Paper)*
+- **Broadcast & Web Video Holdouts**: Broadcast TV 6 genres (1,200 clips) `Pro 4.62% / Base 5.88%` Norm CER; unseen YouTube 5 topics (200 clips) `Pro 4.81% / Base 5.34%` Norm CER
+- **Real-World Noise & 8 kHz Telephony**: Flat accuracy across `60–90 dB SPL` field noise (2,000 mixes: `Pro 2.37% / Base 4.60%`); 8 kHz call-center telephony (`Pro 4.92% / Base 7.02%`) and low-quality general 8 kHz telephony (`Pro 7.32% / Base 12.73%`, caller-resampled to 16 kHz)
+- **Cross-Platform Mobile ARM64 Hardware (9 Physical Devices, Pure CPU, `0 B` External AI Runtime)**:
+  - Evaluated across **4 iOS/iPadOS devices** (`iPhone 17 Pro`, `iPhone 16`, `iPhone 15 Pro`, `iPad mini 2024`) and **5 Android devices** (`Galaxy S26 Ultra`, `Galaxy S23 Ultra`, mid-range `Galaxy A35 5G`, 4 GB RAM budget `Galaxy A15 5G`, and 2017 pure ARMv8.0-A `Galaxy Note 8`)
+  - **Accuracy & Cross-Platform Parity**: PC-equivalent accuracy on `Galaxy S23 Ultra` across the full `KsponSpeech eval_clean` 3,000-utterance test set (`Pro Full 5.87% / Base Full 6.33%`, `99.73–99.79%` x64-to-ARM64 character agreement) and **100% character-exact transcript & `50/50` streaming commit parity** across all 9 iOS and Android devices
+  - **Throughput & Reach**: Current flagships reach `57.1–78.9x RT` (`Base Lite`) and `31.0–33.2x RT` (`Pro Full`); the **4 GB budget `Galaxy A15 5G` sustains real-time `0.16s` `Pro Full` live streaming (`1.65x RT`)** with zero throttling; the **2017 `Galaxy Note 8` (Android 9)** runs all 4 packs error-free (`Base Lite` batch `10.15x`, `0.16s` live streaming `1.66x`, `Pro Full` batch `4.75x`, isolated `1T Cortex-A53` `1.33x RT`); 60-minute unplugged screen-off background soak on `S23 Ultra` (`Pro Full mmap`) consumed `-11%/h` battery at `<= 32.4°C` with zero net memory growth
+
+### Key Engine Capabilities & Native SDK
+
+- **Bounded-Latency Live Streaming & Batch Transcription**: `160 ms` chunk streaming (`First-Partial P50 320 ms`) with Korean sentence-final/connective ending auto-commit logic preventing latency buildup over multi-hour sessions; batch WAV/PCM transcription with segment timestamps.
+- **Configurable Korean ITN & Style Controls**: Instant formatting switches without acoustic re-inference across currency/numbers (mixed 만/억 vs. accounting commas; `99.53%` non-numeric homophone false-positive suppression), native counters, units/symbols, Hangul/English loanword preference, auto punctuation, 3 output styles (Verbatim / Colloquial / Formal written), and optional self-repair/disfluency cleanup.
+- **11 Vertical Domain Lexicons & User Vocabulary**: Runtime ON/OFF toggling without reloading files across (1) Persons, (2) Domestic Locations, (3) Global Locations, (4) Organizations/Corporations, (5) Web/Platforms, (6) Medical/Bio, (7) Food/Lifestyle, (8) IT/Electronics/Mobility, (9) Sports, (10) Culture/Media, and (11) Finance/Economy/Law (with additional domain data continuously expanded), plus runtime custom user vocabulary.
+- **Shared-Encoder Speaker Diarization & Enrollment**: Built-in online speaker diarization and speaker enrollment sharing the acoustic encoder without loading a separate speaker model (Full-Feature packs).
+- **In-Process C/C++ Native SDK & Platforms**: Standard C-ABI library directly callable from **C, C++, Rust, C#, Python (`ctypes`), Go, and Java (JNI)** (16 kHz Mono 16-bit PCM / WAV input; full C header and SDK Developer Manual provided to SDK partners). Officially available on **Windows x64** (`snap_stt.dll`), **Linux x64** (`libsnap_stt.so`), and **Android `arm64-v8a`** (`libsnap_stt.so 2.99 MiB` + `libsnap_stt_jni.so 0.22 MiB` / AAR `1.44 MiB`), with the identical C++20 core (`libsnap_stt.a 2.72 MiB`) hardware-verified on **iOS/iPadOS `arm64`** and expanding sequentially to official iOS SDK packages and embedded **Linux ARM64** boards (Raspberry Pi 4/5, etc.).
+- **Publisher, License & Contact**: Proprietary commercial software by **SnapAI Inc.** (`(주)스냅파이`). Inquiries: `contact@snap.ai.kr`.
+
+## Documentation
+
+- [SNAP-STT Technical White Paper (English)](https://raw.githubusercontent.com/snap-libs/snap_stt/main/docs/SNAP_STT_White_Paper.md): Full architecture, multi-model 9,900-utterance benchmarks, live streaming, noise & 8 kHz telephony robustness, 9-device iOS/Android ARM64 hardware evaluation, Korean ITN, and Native SDK design
+- [SNAP-STT 한국어 기술 백서 (Korean)](https://raw.githubusercontent.com/snap-libs/snap_stt/main/docs/SNAP_STT_White_Paper_KO.md): 한국어 전용 역방향 단계 분해 설계, 7대 코퍼스·방송·유튜브·실소음·8 kHz 전화망·모바일 9기종 실기기 종합 벤치마크 및 ITN/SDK 기술 백서
+- [README (English)](https://raw.githubusercontent.com/snap-libs/snap_stt/main/README.md): English repository overview, feature summary, supported platforms, and licensing
+- [README_KO (Korean)](https://raw.githubusercontent.com/snap-libs/snap_stt/main/README_KO.md): 한국어 저장소 개요, 주요 특징, 지원 플랫폼 및 라이선스 안내
+- [Commercial & Evaluation License](https://raw.githubusercontent.com/snap-libs/snap_stt/main/LICENSE): Proprietary commercial and evaluation SDK license terms
+
+## Live Demos & Downloads
+
+- [SNAP-STT Live Web Demo](https://demo-stt.snap.ai.kr): Interactive browser demo featuring live microphone streaming, WAV file upload, Base/Pro model selection, and instant Korean ITN & output style controls
+- [SNAP-STT Android On-Device Demo APK](https://download.snap.ai.kr/snap-ai-stt-demo-v2.2.0.apk): Official Android (`arm64-v8a`) APK for testing 100% offline real-time Korean speech recognition on a smartphone
+
+## Companion Projects
+
+- [SnapAI Official Website](https://snap-libs.github.io/snap/): Official product overview and ecosystem portal for SnapAI speech and language engines
+- [SNAP G2P Repository](https://github.com/snap-libs/snap_voice): Companion Korean Text Normalization (TN) and Grapheme-to-Phoneme (G2P) engine supplying SNAP-STT's reverse phonetic targets
