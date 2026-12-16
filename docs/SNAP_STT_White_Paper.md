@@ -444,3 +444,8 @@ Building on these results, future development focuses on three directions:
 1. **Domain-Specialized Derivative Models**: Expanding vertical derivative models trained specifically for the acoustic conditions and specialized vocabularies of call centers, meetings, healthcare, finance, and industrial sites.
 2. **Higher-Accuracy Tier (`SNAP-STT Ultimate`)**: Developing a larger `Ultimate` tier targeting higher Korean recognition accuracy than `SNAP-STT Pro` for broadcast, official transcription, and high-accuracy captioning workloads.
 3. **On-Device SDK Distribution Expansion (Official iOS SDK · Embedded Linux ARM64) & Dedicated Applications**: Following official Windows/Linux x64 and Android `arm64-v8a` SDKs and real-hardware core engine verification on iOS/iPadOS `arm64`, expanding distribution to **official iOS SDK packages and embedded Linux ARM64 (e.g., Raspberry Pi)** alongside dedicated applications such as live meeting notes and dictation tools.
+
+---
+
+* **Data Attribution**: AI-Hub (NIA) · National Institute of Korean Language (NIKL) Modu Corpus (`데이터 출처: AI-Hub · 국립국어원 모두의 말뭉치`)
+* **Publisher**: **SnapAI Inc. (주식회사 스냅파이)** · [https://snap.ai.kr](https://snap.ai.kr) · [contact@snap.ai.kr](mailto:contact@snap.ai.kr)

@@ -444,3 +444,8 @@ SNAP-STT는 **경량 언어모델(SLM) 기반 형태소·문맥 게이트**와 *
 1. **도메인 특화 파생 모델 확장**: 콜센터·회의·의료·금융·산업 현장 등 다양한 실무 도메인의 음향 환경과 전문 어휘를 집중 학습한 도메인 특화 파생 모델 라인업을 확장합니다.
 2. **고정밀 상위 모델 (`SNAP-STT Ultimate`) 개발**: `SNAP-STT Pro`보다 파라미터 규모와 정확도를 확장한 상위 모델(`Ultimate`)을 개발해 방송·공식 기록·전문 자막 등 높은 정확도가 요구되는 영역으로 적용 범위를 넓힙니다.
 3. **온디바이스 SDK 배포 확장 (정식 iOS SDK · 임베디드 Linux ARM64) 및 전용 애플리케이션**: Windows/Linux x64 및 Android `arm64-v8a` 정식 SDK와 코어 엔진 실기기 검증을 마친 iOS/iPadOS `arm64`에 이어 **정식 iOS SDK 패키지 제공 및 임베디드 Linux ARM64(라즈베리파이 등)** 배포 플랫폼을 확대하고, 실시간 회의록·받아쓰기 등 전용 애플리케이션 생태계를 지속 확장합니다.
+
+---
+
+* **데이터 출처**: AI-Hub · 국립국어원 모두의 말뭉치
+* **개발사**: **주식회사 스냅파이 (SnapAI Inc.)** · [https://snap.ai.kr](https://snap.ai.kr) · [contact@snap.ai.kr](mailto:contact@snap.ai.kr)

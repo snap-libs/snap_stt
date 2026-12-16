@@ -1,11 +1,11 @@
 # SNAP-STT
 
-**SNAP-STT**는 외장 GPU나 클라우드 API 없이 일반 CPU와 온디바이스 환경에서 오프라인으로 실시간 동작하는 **한국어 전용 경량 음성인식(STT) Native 엔진**입니다.
+**SNAP-STT**는 **주식회사 스냅파이 (SnapAI Inc.)**가 개발한, 외장 GPU나 클라우드 API 없이 일반 CPU와 온디바이스 환경에서 오프라인으로 실시간 동작하는 **한국어 전용 경량 음성인식(STT) Native 엔진**입니다.
 
 경량 모델(`Base ~61M` · `Pro ~137M`)임에도 대형 모델급의 한국어 인식 정확도를 갖추었으며, **비자기회귀(Non-Autoregressive) 추론**으로 CPU만으로 매우 빠르게 동작합니다.  
 덕분에 서버·PC·노트북·스마트폰(Android ARM64)은 물론 라즈베리파이 같은 소형 기기까지 겨냥할 수 있어, 한국어 온디바이스 음성인식 기술의 큰 도약을 실현합니다.
 
-[English](README.md) | [한국어](README_KO.md) | [실시간 데모](https://demo-stt.snap.ai.kr) | [공식 웹사이트](https://snap-libs.github.io/snap/) | [기술 백서](docs/SNAP_STT_White_Paper_KO.md)
+[English](README.md) | [한국어](README_KO.md) | [실시간 데모](https://demo-stt.snap.ai.kr) | [공식 웹사이트 (`snap.ai.kr`)](https://snap.ai.kr) | [기술 백서](docs/SNAP_STT_White_Paper_KO.md)
 
 ---
 
@@ -63,4 +63,5 @@
 * **상용 라이선스 (Commercial License)**: **SNAP-STT** 코어 엔진, 모델 가중치(`.spak`) 및 정식 Native SDK는 독점 상용 소프트웨어([Proprietary · All Rights Reserved](LICENSE))이며, 상용 서비스 적용·배포에는 별도의 상용 라이선스 계약이 필요합니다.
 * **평가판 라이선스 (Trial / Evaluation SDK)**: 기술 검증(PoC) 및 비상업적 테스트 목적의 평가판 SDK(`trial_sdk`)는 추후 발표 예정입니다.
 * **문서 및 서드파티**: 본 저장소의 기술 백서·문서는 출처 표기 시 열람·인용할 수 있으며, SDK에 포함된 서드파티 오픈소스 구성요소(ONNX Runtime, Silero VAD 등)는 각 원저작자의 라이선스(MIT 등)를 따릅니다.
-* **문의 사항**: [contact@snap.ai.kr](mailto:contact@snap.ai.kr)
+* **데이터 출처**: AI-Hub · 국립국어원 모두의 말뭉치
+* **개발사 및 문의**: **주식회사 스냅파이 (SnapAI Inc.)** · [https://snap.ai.kr](https://snap.ai.kr) · [contact@snap.ai.kr](mailto:contact@snap.ai.kr)

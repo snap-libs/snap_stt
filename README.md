@@ -5,7 +5,7 @@
 Despite its compact scale (`Base ~61M` · `Pro ~137M`), it delivers large-model-class Korean recognition accuracy with **non-autoregressive inference** at high speed using CPU alone.  
 This compact footprint extends beyond servers, PCs, laptops, and smartphones (Android ARM64) and is sized to target small embedded boards such as Raspberry Pi—marking a major leap forward for on-device Korean speech recognition.
 
-[English](README.md) | [한국어](README_KO.md) | [Live Demo](https://demo-stt.snap.ai.kr) | [Official Website](https://snap-libs.github.io/snap/) | [Technical White Paper](docs/SNAP_STT_White_Paper.md)
+[English](README.md) | [한국어](README_KO.md) | [Live Demo](https://demo-stt.snap.ai.kr) | [Official Website (`snap.ai.kr`)](https://snap.ai.kr) | [Technical White Paper](docs/SNAP_STT_White_Paper.md)
 
 ---
 
@@ -63,4 +63,5 @@ Standalone C/C++ Native SDK built not only for air-gapped on-premise servers, PC
 * **Commercial License**: The **SNAP-STT** core engine, model weights (`.spak`), and official Native SDK are proprietary commercial software ([Proprietary · All Rights Reserved](LICENSE)). Commercial deployment, production use, or redistribution requires a separate Commercial License Agreement.
 * **Trial / Evaluation SDK**: Evaluation builds (`trial_sdk`) for Proof-of-Concept (PoC) and non-commercial testing will be announced in a future release.
 * **Documentation & Third-Party Notices**: Technical white papers and documentation in this repository may be viewed and cited with attribution; third-party open-source components included in the SDK (such as ONNX Runtime and Silero VAD) are governed by their respective licenses (e.g., MIT License).
-* **Inquiries**: [contact@snap.ai.kr](mailto:contact@snap.ai.kr)
+* **Data Attribution**: AI-Hub (NIA) · National Institute of Korean Language (NIKL) Modu Corpus (`데이터 출처: AI-Hub · 국립국어원 모두의 말뭉치`)
+* **Publisher & Inquiries**: **SnapAI Inc. (주식회사 스냅파이)** · [https://snap.ai.kr](https://snap.ai.kr) · [contact@snap.ai.kr](mailto:contact@snap.ai.kr)

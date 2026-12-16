@@ -50,7 +50,8 @@ Keeping inference anchored within a bounded phonetic distance of the spoken pron
 - **11 Vertical Domain Lexicons & User Vocabulary**: Runtime ON/OFF toggling without reloading files across (1) Persons, (2) Domestic Locations, (3) Global Locations, (4) Organizations/Corporations, (5) Web/Platforms, (6) Medical/Bio, (7) Food/Lifestyle, (8) IT/Electronics/Mobility, (9) Sports, (10) Culture/Media, and (11) Finance/Economy/Law (with additional domain data continuously expanded), plus runtime custom user vocabulary.
 - **Shared-Encoder Speaker Diarization & Enrollment**: Built-in online speaker diarization and speaker enrollment sharing the acoustic encoder without loading a separate speaker model (Full-Feature packs).
 - **In-Process C/C++ Native SDK & Platforms**: Standard C-ABI library directly callable from **C, C++, Rust, C#, Python (`ctypes`), Go, and Java (JNI)** (16 kHz Mono 16-bit PCM / WAV input; full C header and SDK Developer Manual provided to SDK partners). Officially available on **Windows x64** (`snap_stt.dll`), **Linux x64** (`libsnap_stt.so`), and **Android `arm64-v8a`** (`libsnap_stt.so 2.99 MiB` + `libsnap_stt_jni.so 0.22 MiB` / AAR `1.44 MiB`), with the identical C++20 core (`libsnap_stt.a 2.72 MiB`) hardware-verified on **iOS/iPadOS `arm64`** and expanding sequentially to official iOS SDK packages and embedded **Linux ARM64** boards (Raspberry Pi 4/5, etc.).
-- **Publisher, License & Contact**: Proprietary commercial software by **SnapAI Inc.** (`(주)스냅파이`). Inquiries: `contact@snap.ai.kr`.
+- **Publisher, License & Contact**: Proprietary commercial software by **주식회사 스냅파이** (**스냅파이** · `(주)스냅파이` · **SnapAI Inc.**, `https://snap.ai.kr`). Inquiries: `contact@snap.ai.kr`.
+- **Data Attribution (데이터 출처)**: AI-Hub (한국지능정보사회진흥원) · 국립국어원 모두의 말뭉치.
 
 ## Documentation
 
@@ -67,5 +68,5 @@ Keeping inference anchored within a bounded phonetic distance of the spoken pron
 
 ## Companion Projects
 
-- [SnapAI Official Website](https://snap-libs.github.io/snap/): Official product overview and ecosystem portal for SnapAI speech and language engines
+- [주식회사 스냅파이 (SnapAI Inc.) Official Website](https://snap.ai.kr): Official company and product portal (`snap.ai.kr`) for SNAP G2P, SNAP Voice (TTS), SNAP-STT, and SNAP Voice Studio
 - [SNAP G2P Repository](https://github.com/snap-libs/snap_voice): Companion Korean Text Normalization (TN) and Grapheme-to-Phoneme (G2P) engine supplying SNAP-STT's reverse phonetic targets
